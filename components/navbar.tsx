@@ -59,7 +59,7 @@ export function Navbar() {
   { label: "Browse Jobs", href: "/jobs" },
   { label: "Company", href: "/company" },
   { label: "Pricing", href: "/pricing" },
-  { label: "dashboard", href: `/dashboard/${user?.role}` },
+  { label: "dashboard", href: `/dashboard/${user?.userRole ?? "seeker"}` },
 ]
 
   const handleSignOut = async () => {

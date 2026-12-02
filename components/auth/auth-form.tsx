@@ -36,7 +36,7 @@ const copy: Record< AuthMode,{
     switchTo: "sign-in",
   },
 }
-const roles= ["seeker", "recruiter", "admin"]
+const roles = ["seeker", "recruiter"]
 function Logo() {
   return (
     <Link
@@ -70,8 +70,8 @@ export function AuthForm({ mode, onSubmit }: {
 
     // }
     await onSubmit?.(payload)
-    console.log(`[${mode}] form data:`, payload)
-    console.log(payload)
+    // console.log(`[${mode}] form data:`, payload)
+    // console.log(payload)
   }
 
   return (
@@ -118,7 +118,7 @@ export function AuthForm({ mode, onSubmit }: {
             {mode === "sign-up" && (
               <div className="flex flex-col gap-2">
                 <Label className="text-zinc-300">I am a</Label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   {roles.map((role) => (
                     <label
                       key={role}

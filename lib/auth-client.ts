@@ -6,7 +6,7 @@ import { adminClient } from "better-auth/client/plugins"
 export const authClient = createAuthClient({
   baseURL:process.env.BETTER_AUTH_URL,
   plugins: [
-    // Pulls the server's additionalFields (e.g. user.role) into client types
+    // Pulls the server's additional fields (e.g. user.userRole) into client types
     inferAdditionalFields<typeof auth>(),adminClient(),
   ],
 })

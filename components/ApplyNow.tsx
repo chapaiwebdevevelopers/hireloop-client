@@ -72,7 +72,7 @@ const ApplyNowButton = ({ job, initialApplied = false }: ApplyNowButtonProps) =>
       return
     }
 
-    if (user.role !== "seeker") {
+    if (user.userRole !== "seeker") {
       toast.add({
         type: "warning",
         title: "Are you a Job Seeker?",

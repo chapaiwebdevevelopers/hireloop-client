@@ -13,7 +13,7 @@ export default function SignUpPage() {
         email: payload.email as string,
         password: payload.password as string,
         name: payload.name as string,
-        role: (payload.role as string) ?? "seeker",
+        userRole: payload.role === "recruiter" ? "recruiter" : "seeker",
         callbackURL: "/",
       })
       if(error){
@@ -21,8 +21,12 @@ export default function SignUpPage() {
           title: "Sign up failed",
           description: error.message ?? "Something went wrong. Please try again.",
         })
+         console.log("Error code:", error.code);
+  console.log("Error message:", error.message);
+  console.log("Full error:", error);
         return
       }
+      console.log(data)
       router.push('/')
     }
   return <AuthForm mode="sign-up" onSubmit={handleSignUp} />

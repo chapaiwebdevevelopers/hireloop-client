@@ -53,9 +53,9 @@ const menuItemsByRole = {
 }
 
 export function DashboardSidebar() {
-  const { data: session, isPending } = useSession()
-  const role = (session?.user?.role || "seeker") as keyof typeof menuItemsByRole;
-  console.log(role)
+  const { data: session } = useSession()
+  const userRole = session?.user?.userRole
+  const role = userRole === "recruiter" || userRole === "admin" ? userRole : "seeker"
   return (
     <Sidebar>
       <SidebarHeader />

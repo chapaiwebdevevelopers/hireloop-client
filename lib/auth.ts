@@ -24,11 +24,23 @@ export const auth = betterAuth({
 
   user: {
     additionalFields: {
-      role: {
+      userRole: {
         type: "string",
         required: false,
-        input: true, // allow clients to pass role during sign-up
+        input: true,
         defaultValue: "seeker",
+      },
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        before: async (user) => ({
+          data: {
+            ...user,
+            userRole: user.userRole === "recruiter" ? "recruiter" : "seeker",
+          },
+        }),
       },
     },
   },

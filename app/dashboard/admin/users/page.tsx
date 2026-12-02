@@ -42,7 +42,7 @@ const AdminUsersPage = async () => {
     id: user.id,
     name: user.name || "Unnamed User",
     email: user.email,
-    role: normalizeRole(user.role),
+    role: normalizeRole(user.userRole),
     joinDate: formatJoinDate(user.createdAt),
     status: user.banned ? "Suspended" : "Active",
     avatar: user.image ?? undefined,
